@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strevininkai 1942 – gyventojų surašymo rodyklė</title>
+<meta name="description" content="1942 m. Strevininkų kaimo (Aukštadvario valsčius) gyventojų surašymo rodyklė pagal buto-ūkio lapus. Kiekviena šeima atidaroma su census.lt suvedimo laukais, gyventojų lentele, motinų santuokų metais ir originalo iškarpa. Galima ieškoti, taisyti, žymėti patikrintas ir suvestas šeimas, kopijuoti ar atsisiųsti CSV.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1722);--ink:light-dark(#14202e,#e8edf3);--mut:light-dark(#56616e,#a3b0bf);--line:light-dark(#d5dae0,#2b3a4c);--pen:light-dark(#0a4d92,#8cc0f5);--band:light-dark(#0a4d92,#0a3565);--soft:light-dark(#e6f0fb,#16283c);--red:light-dark(#b8261b,#ff9a8c);--rsoft:light-dark(#fde7e3,#43201c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.no{font-family:Jost,"Century Gothic",sans-serif;font-weight:700;line-height:1.1;margin:0}
+.w{max-width:1240px;margin:auto;padding-inline:16px}
+button,select,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:6px 12px}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--pen);outline-offset:1px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+footer a{color:var(--pen)}header{background:var(--band);color:#fff;padding-block:26px 22px}
+h1{font-size:clamp(28px,5vw,44px)}header a{color:#fff;display:inline-block;padding:0 0 12px}header p{margin:8px 0 0;max-width:75ch}
+.st{display:flex;flex-wrap:wrap;gap:6px 30px;margin-top:16px}.st b{font:700 28px Jost,sans-serif;margin-right:6px}
+</style>
+<header><div class="w"><a href="../">← Visos 1942 m. surašymų vietovės</a><h1>Strevininkų kaimas, 1942 m. surašymas</h1>
+<p>Aukštadvario valsčius, Trakų apskritis. LCVA, f. R-743, ap. 2, b. 7647, surašymo apylinkė Nr. 35, surašinėtojas Jonas Kulikauskas. census.lt vietovės Eil. ID 002542. Laukai surikiuoti taip, kaip „Duomenų suvedimas“ formoje census.lt sistemoje.</p>
+<div class="st" id="st"></div></div></header>
+<style>
+.bar{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.bar .w{display:flex;flex-wrap:wrap;gap:8px}#q{flex:1 1 220px}
+@media(max-width:700px){.bar{position:static}.bar select{flex:1 1 45%}}
+</style>
+<div class="bar"><div class="w">
+<input id="q" type="search" placeholder="Pavardė, vardas, mergautinė ar lapo Nr." aria-label="Paieška">
+<select id="f" aria-label="Filtras"><option value="">Visos šeimos</option><option value="abej">Su mažiausiai tikrais sprendimais</option><option value="nep">Dar nepatikrintos</option><option value="nes">Dar nesuvestos į census.lt</option><option value="tr">Trūksta nuotraukų</option></select>
+<select id="v" aria-label="Rodinys"><option value="s">Pagal šeimas</option><option value="z">Visi gyventojai</option></select>
+<select id="d" aria-label="Datos formatas"><option value="-">1912-02-29</option><option value="/">1912/02/29</option><option value="y">Tik metai</option></select>
+<button id="csv1" hidden>Gyventojai CSV</button><button id="csv2" hidden>Šeimos CSV</button>
+</div></div>
+<style>
+main{padding-block:18px 60px}.msg{padding:40px 0;color:var(--mut)}
+.h{border-bottom:1px solid var(--line)}
+.top{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-radius:0;padding:12px 0;background:none}
+.no{font-size:26px;color:var(--pen)}a{color:var(--pen)}.kt{padding:34px 0 10px;border-bottom:1px solid var(--line)}.kt h2{font-size:24px}.kt p{margin:8px 0 0;max-width:80ch}.top strong{font-size:18px}.top small{display:block;color:var(--mut);font-size:14px}
+.tg{display:flex;gap:6px;flex-wrap:wrap;justify-content:end}.t{font-size:13px;padding:2px 8px;border-radius:3px;background:var(--soft)}.t.r{background:var(--rsoft);color:var(--red)}
+.b{padding:4px 0 26px}.b h2{font-size:18px;margin:20px 0 8px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 20px;margin:0;background:var(--soft);padding:14px}
+dt{font-size:13px;color:var(--mut)}dd{margin:0;font-weight:600}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th{font-size:13px;color:var(--mut);font-weight:600;text-align:left}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td small{display:block;color:var(--mut);font-size:13px}td small.r,.r{color:var(--red)}td small.o{color:var(--ink);font-weight:600}
+.c{cursor:copy}.c:hover{background:var(--soft)}td.q{background:var(--rsoft)}
+.nw{white-space:nowrap}.nw small{white-space:normal}.b p{margin:8px 0;max-width:80ch}
+.b img{width:100%;min-width:900px;display:block;background:#fff}.im{border:1px solid var(--line)}
+.ac{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:14px}.ac label{display:flex;gap:8px;align-items:center;min-height:44px}.ac input{width:22px;min-height:22px}
+td input{width:100%;min-width:120px;padding:4px 8px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:4px;max-width:90vw}
+footer{background:var(--soft);padding-block:20px 40px}footer p{max-width:80ch;margin:6px 0}
+@media(max-width:600px){.top{grid-template-columns:44px minmax(0,1fr)}.tg{grid-column:2;justify-content:start}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 9em}.stack td::before{content:attr(data-l);float:left;width:8.5em;margin-left:-9em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<main class="w" id="m"><p class="msg" id="msg">Kraunami įrašai…</p></main>
+<div id="toast" role="status" hidden></div>
+<footer><div class="w">
+<p><b>Parengiamasis sąrašas ir lapai.</b> Sąraše 10 šeimininkų ir 33 gyventojai. Nufotografuoti visi 8 kaimo ūkių lapai. Bukinienė Olga (Nr. 7 sąraše) surašyta Petro Žuko lape. Bekienė Jafimėja (Nr. 9, 3 žmonės) – tai Kublickienė Jafimėja, surašyta tėvo Gerasimo Bukino lape. Prie Rimkaitės Mikalinos (Nr. 10, 3 žmonės) pieštuku prirašytas neryškus kito kaimo pavadinimas, panašus į „Paguliankos“; jos lapo tarp nuotraukų nėra.</p>
+<p>Rodyklėje yra tik tai, kas parašyta 1942 m. surašymo dokumentuose. Mergautinių pavardžių šiuose lapuose nėra, santuokoms nurodyti tik metai.</p>
+<p>Tikrumas: 3 – aišku, 2 – tikėtina, 1 – mažiausiai tikra (pažymėta raudonai). Spustelėjus langelį jo reikšmė nukopijuojama. Visi duomenys: <a href="data/strevininkai-1942.csv">CSV</a>, <a href="data/strevininkai-1942.json">JSON</a>.</p>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let RO=false,H=[],S={},T={},open=new Set(),edit=null,db=null,loaded=false;
+const FL={vardas:'Pavardė, vardas',gim:'Gimimo data',padetis:'Šeiminė padėtis',merg:'Mergautinė pavardė',sant:'Santuoka'};
+const dt=s=>{const f=$('d').value;return !s?'':f==='y'?s.slice(0,4):f==='/'?s.replace(/-/g,'/'):s};
+const mm=(h,a)=>{const t=(T[h.id]||{})[a.nr];if(!t)return a;const o={...a,...t,tais:t};if('gim' in t)o.gq=0;return o};
+const mar={'vedęs':1,'ištekėjusi':1,'nevedęs':2,'netekėjusi':2,'našlys':3,'našlė':3},MC=['','Vedęs/Ištekėjusi','Nevedęs/Netekėjusi','Našlys/Našlė'];
+const pc=a=>MC[mar[a.padetis]||0]||a.padetis;
+const ed_=(a,k)=>a.tais&&k in a.tais,gq=a=>a.pat===1&&!ed_(a,'gim'),sq=a=>a.santPat===1&&!ed_(a,'sant'),mq=a=>a.mergPat===1&&!ed_(a,'merg'),vq=a=>a.vardPat===1&&!ed_(a,'vardas'),lq=a=>a.vietPat===1;
+const N=h=>h.nariai.map(a=>mm(h,a)),bad=h=>N(h).filter(a=>gq(a)||sq(a)||mq(a)||vq(a)||lq(a)).length;
+const lab=h=>h.nr??'–',nm=a=>a.vardas.replace(',','').replace(/\s+/g,' '),ch=(a,k)=>a[k]??'';
+const wife=a=>{const p=[];if(a.merg)p.push('merg. '+a.merg);if(a.sant)p.push('susituokė '+dt(a.sant));if(a.gime!=null)p.push('gimė vaikų '+a.gime);if(a.gyvi!=null)p.push('gyvi '+a.gyvi);return p.join(', ')};
+let tt;const toast=s=>{const t=$('toast');t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,1800)};
+const copy=async s=>{try{await navigator.clipboard.writeText(s);toast('Nukopijuota: '+(s.length>40?s.slice(0,40)+'…':s))}catch{toast('Nepavyko nukopijuoti')}};
+const C=(l,v,o={})=>`<td data-l="${l}" class="${v?'c':''} ${o.q?'q':''} ${o.nw?'nw':''}" data-c="${E(v)}">${E(v)}${o.s||''}</td>`;
+const sub=(r,alt,p,t)=>t?(r?`<small>mano sprendimas ${E(r)}</small>`:''):(r?`<small>lape ${E(r)}</small>`:'')+(p===1?'<small class="r">mažiausiai tikra</small>':'')+(alt&&p<3?`<small>svarstyta: ${E(alt)}</small>`:'');
+function row(h,a){
+ if(edit===h.id){const I=(k,l)=>`<td data-l="${l}"><input id="e-${h.id}-${a.nr}-${k}" data-e="${k}" data-n="${a.nr}" value="${E(a[k])}" aria-label="${l}"></td>`;
+  return `<tr><td data-l="Nr.">${a.nr}</td>${I('vardas',FL.vardas)}${I('gim',FL.gim)}${I('padetis',FL.padetis)}${I('merg',FL.merg)}${I('sant',FL.sant)}</tr>`}
+ return `<tr><td data-l="Nr.">${a.nr}</td>${C('Pavardė Vardas',nm(a),{q:vq(a),s:(a.pilnas?`<small>${E(a.pilnas)}</small>`:'')})}${C('Santykis su šeimos galva',a.rysysC||a.rysys,{s:a.rysysC&&a.rysysC.toLowerCase()!==a.rysys?`<small>${E(a.rysys)}</small>`:''})}${C('Lytis',a.lytis)}${C('Gimimo data',dt(a.gim),{nw:1,q:gq(a),s:sub(a.gimRaw,a.gimAlt,a.pat,ed_(a,'gim'))})}${C('Gimimo vieta',a.vieta,{q:lq(a)})}${C('Šeiminė padėtis',pc(a))}${C('Tikyba',a.tikyba)}${C('Tautybė',a.tautybe)}${C('Gimtoji kalba',a.kalba)}</tr>`}
+function body(h){const n=N(h),k=S[h.id]||{},mo=n.filter(a=>a.mergYra),nt=n.filter(a=>a.pastaba);
+ const ed=edit===h.id;
+ return `<div class="b"><dl>${[['Buto-ūkio šeimininko pavardė ir vardas',h.galva.replace(',','')],['Gyventojų skaičius',h.nepilna?'nežinoma – sąrašas nepilnas':String(n.length)],['Psl. Nr. kopijoms iš LCVA',h.archyvas],['Lapo Nr.',h.nr??(h.nrPastaba||'')],['Fondas / apyrašas / byla','R-743 / 2 / 7647'],['Gatvė/Kaimas',h.kita?'nenustatytas':'Strevininkų, kaimas']].map(([a,b])=>`<div class="${b?'c':''}" data-c="${E(b)}"><dt>${a}</dt><dd>${E(b)||'–'}</dd></div>`).join('')}</dl>
+ ${n.length?`<h2>${ed?'Taisymas (data metai-mėnuo-diena)':'Gyventojai'}</h2><div class="scroll"><table class="stack"><thead><tr>${(ed?['Nr.',...Object.values(FL)]:['Nr.','Pavardė Vardas','Santykis su šeimos galva','Lytis','Gimimo data','Gimimo vieta','Šeiminė padėtis','Tikyba','Tautybė','Gimtoji kalba']).map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${n.map(a=>row(h,a)).join('')}</tbody></table></div>`:''}
+ ${!ed&&mo.length?`<h2>Motinų papildomi duomenys (III lentelė)</h2><div class="scroll"><table class="stack"><thead><tr><th>Motina</th><th>Mergautinė pavardė</th><th>Pirma santuoka</th><th>Gimė vaikų</th><th>Gyvi vaikai</th></tr></thead><tbody>${mo.map(a=>`<tr>${C('Motina',nm(a))}${C('Mergautinė pavardė',a.merg,{q:mq(a),s:a.merg?'':'<small>lape nenurodyta</small>'})}${C('Pirma santuoka',dt(a.sant),{nw:1,q:sq(a),s:sub(a.santRaw,a.santAlt,a.santPat,ed_(a,'sant'))+(a.mpastaba?`<small>${E(a.mpastaba)}</small>`:'')})}${C('Gimė vaikų',String(ch(a,'gime')))}${C('Gyvi vaikai',String(ch(a,'gyvi')))}</tr>`).join('')}</tbody></table></div>`:''}
+ ${h.logika?`<p class="r"><b>Atkreipti dėmesį:</b> ${E(h.logika)}</p>`:''}${h.pastaba?`<p>${E(h.pastaba)}</p>`:''}${nt.map(a=>`<p><b>${E(nm(a))}:</b> ${E(a.pastaba)}</p>`).join('')}${h.truksta?`<p class="r">Trūksta: ${E(h.truksta)}.</p>`:''}
+ <div class="ac">${n.length?`<button data-a="tsv">Kopijuoti gyventojų lentelę</button>${RO?'':`<button data-a="ed">${ed?'Baigti taisymą':'Taisyti'}</button>`}`:''}${RO?'':`<label><input type="checkbox" id="p-${h.id}" data-s="patikrinta" ${k.patikrinta?'checked':''}>Patikrinta</label><label><input type="checkbox" id="s-${h.id}" data-s="suvesta" ${k.suvesta?'checked':''}>Suvesta į census.lt</label>`}</div>
+ ${h.img?`<h2>Originalo iškarpa</h2><div class="scroll im"><img loading="lazy" src="${/^img\/[\w-]+\.jpg$/.test(h.img)?h.img:''}" alt="Lapo ${E(lab(h))} ranka rašyti įrašai"></div>`:''}
+ <p><small>Nuotraukos: ${E(h.nuotraukos.join(', '))||'dar nėra'}. Skaitė: ${E(h.saltinis)}.${h.nrPastaba?' '+E(h.nrPastaba)+'.':''}</small></p></div>`}
+function card(h){const k=S[h.id]||{},b=bad(h);return `<button class="top" data-a="open" aria-expanded="${open.has(h.id)}"><span class="no">${E(lab(h))}</span><span><strong>${E(h.galva)}</strong><small>${h.nariai.length?h.nariai.map(a=>E(mm(h,a).vardas.split(',')[1]||'')).join(', '):'gyventojų sąrašo dar nėra'}</small></span><span class="tg">${b?`<span class="t r">mažiausiai tikrų ${b}</span>`:''}${h.truksta?'<span class="t r">trūksta nuotr.</span>':''}${k.patikrinta?'<span class="t">patikrinta</span>':''}${k.suvesta?'<span class="t">suvesta</span>':''}</span></button>${open.has(h.id)?body(h):''}`}
+const list=()=>{const q=$('q').value.trim().toLowerCase(),f=$('f').value;return H.filter(h=>{const k=S[h.id]||{};
+ if(f==='abej'&&!bad(h)||f==='nep'&&k.patikrinta||f==='nes'&&k.suvesta||f==='tr'&&!h.truksta||false)return false;
+ return !q||String(h.nr)===q||(h.galva+' '+N(h).map(a=>[a.vardas,a.pilnas,a.merg,a.gim].join(' ')).join(' ')).toLowerCase().includes(q)})};
+function stats(){const Q=H.filter(h=>!h.kita),p=Q.flatMap(N),a=[[Q.length,'lapų'],[p.length,'gyventojai'],[p.filter(x=>gq(x)||sq(x)).length,'su mažiausiai tikra data'],[Q.filter(h=>S[h.id]?.suvesta).length,RO?'':'lapų suvesta į census.lt']];$('st').innerHTML=a.filter(x=>x[1]).map(([n,l])=>`<span><b>${n}</b>${l}</span>`).join('')}
+function render(){if(!loaded)return;stats();const l=list(),m=$('m');
+ if(!H.length){m.innerHTML='<p class="msg">Įrašų dar nėra.</p>';return}
+ if(!l.length){m.innerHTML='<p class="msg">Pagal šią paiešką nieko nerasta.</p>';return}
+ if($('v').value==='z'){const q=$('q').value.trim().toLowerCase();let R=l.flatMap(h=>N(h).map(a=>[h,a]));const s=R.filter(([h,a])=>[a.vardas,a.pilnas,a.merg].join(' ').toLowerCase().includes(q));if(q&&s.length)R=s;R.sort((x,y)=>x[1].vardas.localeCompare(y[1].vardas,'lt'));
+  m.innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Pavardė Vardas</th><th>Gimimo data</th><th>Santykis</th><th>Mergautinė</th><th>Santuoka</th><th>Lapas</th></tr></thead><tbody>${R.map(([h,a])=>`<tr>${C('Pavardė Vardas',nm(a))}${C('Gimimo data',dt(a.gim),{q:gq(a),nw:1})}${C('Santykis',a.rysys)}${C('Mergautinė',a.merg,{q:mq(a)})}${C('Santuoka',dt(a.sant),{q:sq(a),nw:1})}<td data-l="Lapas"><a href="#${E(h.id)}">${E(lab(h))}</a></td></tr>`).join('')}</tbody></table></div>`;return}
+ const f0=l.find(h=>h.nr==null);m.innerHTML=l.map(h=>(h===f0?'<div class="kt"><h2>Lapai be viršelio</h2><p>Viršeliai nenufotografuoti, todėl lapo Nr. nežinomas. Kaimą nurodė nuotraukų autorius; Strevininkų parengiamajame sąraše šių šeimų nėra.</p></div>':'')+`<section class="h" id="${E(h.id)}" data-h="${E(h.id)}">${card(h)}</section>`).join('')}
+const redraw=id=>{const e=document.querySelector(`[data-h="${CSS.escape(id)}"]`),h=H.find(x=>x.id===id);if(e&&h){const im=e.querySelector('.im'),sl=im?.scrollLeft;e.innerHTML=card(h);if(sl)e.querySelector('.im').scrollLeft=sl}stats()};
+const cols=['Pavardė Vardas','Laikinai apsistojęs','Santykis su šeimos galva','Lytis','Gimimo data','Gimimo vieta','Šeiminė padėtis','Tikyba','Tautybė','Gimtoji kalba','Mergautinė pavardė','Santuokos data','Gimė vaikų','Gyvi vaikai'];
+const vals=a=>[nm(a),'',a.rysysC||a.rysys,a.lytis,dt(a.gim),a.vieta,pc(a),a.tikyba,a.tautybe,a.kalba,a.merg,dt(a.sant),ch(a,'gime'),ch(a,'gyvi')];
+$('m').addEventListener('click',e=>{const sec=e.target.closest('[data-h]'),b=e.target.closest('[data-a]'),id=sec?.dataset.h,h=H.find(x=>x.id===id);
+ if(b&&h){const a=b.dataset.a;if(a==='open'){open.has(id)?open.delete(id):open.add(id);if(edit===id)edit=null;redraw(id)}
+  if(a==='ed'){edit=edit===id?null:id;redraw(id)}
+  if(a==='tsv')copy([cols,...N(h).map(vals)].map(r=>r.join('\t')).join('\n'));return}
+ const c=e.target.closest('.c');if(c&&!e.target.closest('a')&&!getSelection().toString())copy(c.dataset.c)});
+const chain={};const save=(p,d)=>{if(!db){toast('Išsaugoti nepavyko: nėra ryšio');return}chain[p]=(chain[p]||Promise.resolve()).then(()=>db.doc(p).set(d)).then(()=>toast('Išsaugota'),()=>toast('Išsaugoti nepavyko'))};
+$('m').addEventListener('change',e=>{const id=e.target.closest('[data-h]')?.dataset.h;if(!id)return;const t=e.target;
+ if(t.dataset.s){S[id]={...(S[id]||{}),[t.dataset.s]:t.checked};save('busena/'+id,S[id]);redraw(id)}
+ if(t.dataset.e){const a=H.find(x=>x.id===id).nariai.find(x=>x.nr==t.dataset.n),o={...(T[id]||{})},r={...(o[a.nr]||{})};let v=t.value.trim();if(v===(a[t.dataset.e]??''))delete r[t.dataset.e];else r[t.dataset.e]=v;if(Object.keys(r).length)o[a.nr]=r;else delete o[a.nr];T[id]=o;save('pataisos/'+id,o);stats()}});
+for(const i of['q','f','v','d'])$(i).addEventListener('input',()=>{edit=null;render()});
+function go(){const id=location.hash.slice(1);if(!H.some(h=>h.id===id))return;open.add(id);$('v').value='s';if(!list().some(h=>h.id===id)){$('q').value='';$('f').value=''}render();$(id)?.scrollIntoView()}
+addEventListener('hashchange',go);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value,f:$('f').value,v:$('v').value,d:$('d').value,open:[...open],edit}));
+const start=x=>{for(const i of['q','f','v','d'])if(x?.[i]!=null)$(i).value=x[i];(x?.open||[]).forEach(i=>open.add(i));edit=x?.edit||null;render()};
+hot?.ready?hot.ready(start):start({});
+const fail=setTimeout(()=>{if(!loaded)$('msg').textContent='Įrašų nepavyko įkelti. Atnaujinkite puslapį.'},20000);
+(async()=>{const c=window.claude;if(!c?.use){try{const d=await(await fetch('data/strevininkai-1942.json')).json();H=d.seimos;RO=loaded=true;clearTimeout(fail);render();go()}catch{$('msg').textContent='Įrašų nepavyko įkelti.'}return}
+ c.use('downloads').then(dl=>{if(!dl)return;const f=(n,rows)=>async()=>{const t='\ufeff'+rows().map(r=>r.map(x=>{x=String(x??'');return /[";\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}).join(';')).join('\r\n');try{await dl.save({filename:n,data:new Blob([t],{type:'text/csv'})})}catch{}};
+  $('csv1').hidden=$('csv2').hidden=false;
+  $('csv1').onclick=f('strevininkai_1942_gyventojai.csv',()=>[['Lapo Nr.','Šeimininkas','Eil. Nr.',...cols,'Data lape','Kitas skaitymas','Gimimo datos tikrumas 1-3','Santuokos datos tikrumas 1-3','Pastabos'],...list().flatMap(h=>N(h).map(a=>[lab(h),h.galva.replace(',',''),a.nr,...vals(a),a.gimRaw,a.gimAlt,a.pat,a.santPat||'',[a.pastaba,a.mpastaba].filter(Boolean).join(' ')]))]);
+  $('csv2').onclick=f('strevininkai_1942_seimos.csv',()=>[['Lapo Nr.','Buto-ūkio šeimininko pavardė ir vardas','Gyventojų skaičius','Psl. Nr. kopijoms iš LCVA','Duomenų šaltinis','Fondas','Apyrašas','Bylos Nr.','Gatvė/Kaimas','Vietovė','Valsčius/Miestas','Apskritis','Pastabos','Trūksta'],...list().map(h=>[lab(h),h.galva.replace(',',''),h.nepilna?'':h.nariai.length,h.archyvas,'LCVA','R-743','2','7647',h.kita?'':'Strevininkų',h.kita?'':'kaimas','Aukštadvario valsčius','Trakų apskritis',N(h).map(a=>a.mergYra?nm(a)+': '+wife(a):'').filter(Boolean).join('; '),h.truksta])])});
+ db=await c.use('db');if(!db){$('msg').textContent='Įrašai prieinami tik prisijungus.';return}
+ const er=()=>{if(!loaded)$('msg').textContent='Įrašų nepavyko įkelti.'};
+ const map=s=>Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));
+ db.collection('seimos').limit(500).onSnapshot(s=>{if(!s.docs.length&&s.metadata?.fromCache)return;clearTimeout(fail);const first=!loaded;loaded=true;H=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.eile-b.eile);if(!edit||first)render();if(first)go()},er);
+ db.collection('busena').limit(500).onSnapshot(s=>{S=map(s);if(!edit)render()},()=>{});
+ db.collection('pataisos').limit(500).onSnapshot(s=>{T=map(s);if(!edit)render()},()=>{})})();
+}
+</script></body></html>
