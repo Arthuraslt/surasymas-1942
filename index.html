@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1942 m. surašymų rodyklė</title>
+<meta name="description" content="Bendra 1942 m. gyventojų surašymo rodyklė su atskiru skirtuku kiekvienam kaimui. Rodo pavardžių sąrašus (šeimininkas, gyventojų skaičius, adresas, pastabos), ūkių lapų gyventojus, kas nufotografuota ir kas suvesta į census.lt. Paieška vyksta per visus kaimus iš karto.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1722);--ink:light-dark(#14202e,#e8edf3);--mut:light-dark(#56616e,#a3b0bf);--line:light-dark(#d5dae0,#2b3a4c);--pen:light-dark(#0a4d92,#8cc0f5);--band:light-dark(#0a4d92,#0a3565);--soft:light-dark(#e6f0fb,#16283c);--red:light-dark(#b8261b,#ff9a8c);--rsoft:light-dark(#fde7e3,#43201c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Jost,"Century Gothic",sans-serif;font-weight:700;line-height:1.1;margin:0}a{color:var(--pen)}
+.w{max-width:1240px;margin:auto;padding-inline:16px}
+button,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:6px 14px}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pen);outline-offset:1px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--band);color:#fff;padding-block:26px 22px}h1{font-size:clamp(28px,5vw,44px)}header p{margin:8px 0 0;max-width:75ch}
+.st{display:flex;flex-wrap:wrap;gap:6px 30px;margin-top:16px}.st b{font:700 28px Jost,sans-serif;margin-right:6px}
+</style>
+<header><div class="w"><h1>1942 m. surašymų rodyklė</h1>
+<p>1942 m. gegužės 27 d. visuotinis gyventojų surašymas, LCVA f. R-743. Kiekviena vietovė turi savo skirtuką, paieška ieško visuose iš karto.</p><div class="st" id="st"></div></div></header>
+<style>
+.bar{border-bottom:1px solid var(--line);padding-block:12px}#q{width:100%}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding:3px}.tabs button{flex:none}.tabs [aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+</style>
+<div class="bar"><div class="w"><input id="q" type="search" placeholder="Pavardė, vardas ar gimimo metai visose vietovėse" aria-label="Paieška visose vietovėse"><div class="tabs" id="tabs"></div></div></div>
+<style>
+main{padding-block:22px 60px}main h2{font-size:24px;margin:28px 0 8px}main h2:first-child{margin-top:0}main p{max-width:80ch}.msg{color:var(--mut);padding:30px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th{font-size:13px;color:var(--mut);text-align:left;font-weight:600}th,td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td small{display:block;color:var(--mut);font-size:13px}.n{text-align:right}.nw{white-space:nowrap}.r{color:var(--red)}.x .v{text-decoration:line-through;color:var(--mut)}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 20px;margin:14px 0;background:var(--soft);padding:16px}dt{font-size:13px;color:var(--mut)}dd{margin:0;font-weight:600}
+td button{min-height:36px;padding:2px 0;border:0;background:none;color:var(--pen);font-weight:600;text-align:left;text-decoration:underline}
+img{max-width:100%;display:block;border:1px solid var(--line)}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8.5em;text-align:left}.stack td::before{content:attr(data-l);float:left;width:8em;margin-left:-8.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<main class="w" id="m"><p class="msg">Kraunami įrašai…</p></main>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let K=[],Z={},cur='',ready=false;
+const td=(l,h,c='')=>`<td data-l="${l}" class="${c}">${h}</td>`,tb=(h,r)=>`<div class="scroll"><table class="stack"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.join('')}</tbody></table></div>`;
+const lk=(k,id,t)=>id&&(k.lapai||[]).some(x=>x.id===id)?`<button data-k="${E(k.id)}" data-l="${E(id)}">${E(t)}</button>`:/^(https:\/\/|\.\.?\/)/.test(k.rodykle||'')&&id?`<a href="${E(k.rodykle)}#${E(id)}">${E(t)}</a>`:E(t);
+const act=k=>k.sarasas.filter(r=>!r.isbr),sumS=k=>act(k).reduce((a,r)=>a+(parseInt(r.sk)||0),0);
+const sR=(k,r,v)=>`<tr class="${r.isbr?'x':''}">${v?td('Vietovė',E(k.pavadinimas)):''}${td('Nr.',E(r.nr)+(r.nr2?`<small>→ ${E(r.nr2)}</small>`:''))}${td('Šeimininkas',`<span class="v">${E(r.v)}</span>`+(r.isbr?'<small>sąraše išbraukta</small>':'')+(r.mano?`<small class="${r.tikr===1?'r':''}">${E(r.mano)}</small>`:''))}${td('Gyventojų',E(r.sk),'n')}${v?'':td('Namo / buto Nr.',E([r.namo,r.buto].filter(Boolean).join(' / ')))}${td('Pastaba sąraše',E(r.past))}${td('Ūkio lapas',r.lid?lk(k,r.lid,/^\d/.test(r.lapas)?'Nr. '+r.lapas:r.lapas):'')}</tr>`;
+const zR=(k,z,v)=>`<tr>${v?td('Vietovė',E(k.pavadinimas)):''}${td('Pavardė, vardas',E(z.v)+(z.m?`<small>merg. ${E(z.m)}</small>`:''))}${td('Gimimo data',E(z.g),'nw')}${td('Santykis',E(z.r))}${td('Ūkis',E(z.s))}${td('Lapas',lk(k,z.id,z.l==='–'?'be Nr.':'Nr. '+z.l))}</tr>`;
+const hS=v=>[...(v?['Vietovė']:[]),'Nr.','Šeimininkas','Gyventojų',...(v?[]:['Namo / buto Nr.']),'Pastaba sąraše','Ūkio lapas'],hZ=v=>[...(v?['Vietovė']:[]),'Pavardė, vardas','Gimimo data','Santykis','Ūkis','Lapas'];
+function all(){return `<h2>Vietovės</h2>${tb(['Vietovė','Valsčius, apskritis','Kas nufotografuota','Ūkių','Gyventojų','census.lt'],K.map(k=>`<tr>${td('Vietovė',`<button data-k="${E(k.id)}">${E(k.pavadinimas)}</button>`)}${td('Valsčius',E(k.valscius)+`<small>${E(k.apskritis)}</small>`)}${td('Nufotografuota',E(k.apimtis))}${td('Ūkių',k.lapu||act(k).length,'n')}${td('Gyventojų',k.gyventoju||sumS(k),'n')}${td('census.lt',E(k.census))}</tr>`))}
+<p>Vietovės, kurių nufotografuotas tik pavardžių sąrašas, saugomos tik čia. Į census.lt keliamos tos, kurių nufotografuoti visi ar beveik visi ūkiai.</p>`}
+function one(k){const z=Z[k.id]||[];return `<h2>${E(k.kaipLape)}</h2><dl>${[['Vieta',k.valscius+', '+k.apskritis],['Šaltinis',k.saltinis],['Surašymo apylinkė',k.apylinke],['Nuotraukos',k.nuotraukos],['Apimtis',k.apimtis],['census.lt',k.census],['Skaitė',k.skaite]].filter(x=>x[1]).map(([a,b])=>`<div><dt>${a}</dt><dd>${E(b)}</dd></div>`).join('')}</dl>
+${k.pastaba?`<p>${E(k.pastaba)}</p>`:''}${/^(https:\/\/|\.\.?\/)/.test(k.rodykle||'')?`<p><a href="${E(k.rodykle)}">Išsami šio kaimo rodyklė su lapų iškarpomis</a></p>`:''}
+${k.sarasas.length?`<h2>Pavardžių sąrašas</h2><p>Parengiamasis butų-ūkių sąrašas${k.sarasoPsl?', psl. '+E(k.sarasoPsl):''}: ūkių ${act(k).length}, gyventojų ${sumS(k)}${k.sarasas.length>act(k).length?', išbrauktų eilučių '+(k.sarasas.length-act(k).length):''}.</p>${tb(hS(),k.sarasas.map(r=>sR(k,r)))}${(k.sarasoImg||[]).filter(s=>/^img\/[\w-]+\.jpg$/.test(s)).map(s=>`<h2>Sąrašo nuotrauka</h2><img loading="lazy" src="${s}" alt="${E(k.kaipLape)}, pavardžių sąrašas">`).join('')}`:''}
+${(k.lapai||[]).map(h=>sheet(h)).join('')}${z.length&&!(k.lapai||[]).length?`<h2>Gyventojai pagal ūkių lapus</h2>${tb(hZ(),z.map(x=>zR(k,x)))}`:''}`}
+const IM=s=>/^img\/[\w-]+\.jpg$/.test(s||'')?`<div class="scroll"><img loading="lazy" src="${s}" alt="Ūkio lapo iškarpa"></div>`:'';
+function sheet(h){return `<h2 id="l-${E(h.id)}">Ūkio lapas: ${E(h.galva)}</h2>${h.pastaba?`<p>${E(h.pastaba)}</p>`:''}${tb(['Nr.','Pavardė, vardas','Santykis','Gimimo data','Gimimo vieta','Šeiminė padėtis','Tikyba, tautybė, kalba','Išsimokslinimas','Verslas'],h.nariai.map(n=>`<tr>${td('Nr.',E(n.nr))}${td('Pavardė, vardas',E(n.v)+(n.m?`<small>merg. ${E(n.m)}</small>`:'')+(n.mano?`<small>${E(n.mano)}</small>`:''))}${td('Santykis',E(n.r)+`<small>${E(n.ly)}</small>`)}${td('Gimimo data',E(n.g),'nw')}${td('Gimimo vieta',E(n.vt)+(n.atv?`<small>atvyko ${E(n.atv)}</small>`:''))}${td('Šeiminė padėtis',E(n.pd)+(n.sant?`<small>pirma santuoka ${E(n.sant)}</small>`:'')+(n.gime!=null?`<small>gimė vaikų ${E(n.gime)}, gyvi ${E(n.gyvi??'?')}</small>`:''))}${td('Tikyba, tautybė, kalba',E([n.tk,n.tt,n.kl].filter(Boolean).join(', '))+(n.mok?`<small>moka lietuvių: ${E(n.mok)}</small>`:''))}${td('Išsimokslinimas',E(n.isl))}${td('Verslas',E([n.versl,n.dv].filter(Boolean).join(', '))+(n.pv?`<small>${E(n.pv)}</small>`:''))}</tr>`))}${IM(h.img)}`}
+function find(q){const nn=s=>String(s).toLowerCase(),w=nn(q).split(/\s+/).filter(Boolean),ok=t=>w.every(x=>t.includes(x));const s=[],z=[];
+ for(const k of K){for(const r of k.sarasas)if(ok(nn(r.v+' '+r.past+' '+r.mano)))s.push(sR(k,r,1));for(const x of Z[k.id]||[])if(ok(nn(x.v+' '+x.m+' '+x.g)))z.push([x.v,zR(k,x,1)])}
+ z.sort((a,b)=>a[0].localeCompare(b[0],'lt'));
+ return (z.length?`<h2>Gyventojai (${z.length})</h2>${tb(hZ(1),z.map(x=>x[1]))}`:'')+(s.length?`<h2>Pavardžių sąrašuose (${s.length})</h2>${tb(hS(1),s)}`:'')||'<p class="msg">Nieko nerasta.</p>'}
+function render(){if(!ready)return;const q=$('q').value.trim(),n=K.reduce((a,k)=>a+(k.gyventoju||sumS(k)),0),u=K.reduce((a,k)=>a+(k.lapu||act(k).length),0);
+ $('st').innerHTML=[[K.length,'vietovės'],[u,'ūkiai'],[n,'gyventojai']].map(([a,b])=>`<span><b>${a}</b>${b}</span>`).join('');
+ $('tabs').innerHTML=[{id:'',pavadinimas:'Visos vietovės'},...K].map(k=>`<button data-k="${E(k.id)}" aria-pressed="${!q&&k.id===cur}">${E(k.pavadinimas)}</button>`).join('');
+ const k=K.find(x=>x.id===cur);$('m').innerHTML=!K.length?'<p class="msg">Vietovių dar nėra.</p>':q.length>1?find(q):k?one(k):all()}
+const pick=id=>{cur=id;$('q').value='';if(location.hash.slice(1)!==id)location.hash=id;render()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;pick(b.dataset.k);if(b.dataset.l)$('l-'+b.dataset.l)?.scrollIntoView()});
+$('q').addEventListener('input',render);addEventListener('hashchange',()=>{cur=location.hash.slice(1);render()});cur=location.hash.slice(1);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value,cur}));const st=x=>{if(x?.q!=null)$('q').value=x.q;if(x?.cur!=null&&!location.hash)cur=x.cur;render()};hot?.ready?hot.ready(st):st();
+const bad=()=>{if(!ready)$('m').innerHTML='<p class="msg">Įrašų nepavyko įkelti. Atnaujinkite puslapį.</p>'};
+(async()=>{const c=window.claude;
+ if(!c?.use){try{const d=await(await fetch('data/surasymai-1942.json')).json();K=d.kaimai;for(const k of K)Z[k.id]=k.zmones||[];ready=true;render()}catch{bad()}return}
+ const t=setTimeout(bad,20000),db=await c.use('db');if(!db){bad();return}
+ db.collection('kaimai').limit(500).onSnapshot(s=>{if(!s.docs.length&&s.metadata?.fromCache)return;clearTimeout(t);K=s.docs.map(d=>({sarasas:[],...d.data(),id:d.id})).sort((a,b)=>a.eile-b.eile);ready=true;render()},bad);
+ db.collection('zmones').limit(500).onSnapshot(s=>{for(const d of s.docs)Z[d.id]=d.data().zmones||[];render()},()=>{})})();
+}
+</script></body></html>
